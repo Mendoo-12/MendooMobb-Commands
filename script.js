@@ -33,7 +33,6 @@ const commands = [
   { name: '!loans', category: 'Economy', description: 'Check all current loans from all chatters.' },
   { name: '!debt', category: 'Economy', description: 'Check your current debt from the bank.' },
   { name: '!payloan', category: 'Economy', description: 'Pay off all or a portion of your loan.', usage: '!payloan 500 or !payloan all' },
-  { name: '!credit', category: 'Economy', description: 'Check what your current credit status is.' },
   { name: '!stocks', category: 'Economy', description: 'Check the current stock market and see what stocks are available to buy or sell.' },
   { name: '!buystock', category: 'Economy', description: 'Buy a stock from the stock market.', usage: '!buystock (stock name) (# of shares)' },
   { name: '!sellstock', category: 'Economy', description: 'Sell a stock from your portfolio.', usage: '!sellstock (stock name) (# of shares)' },
@@ -44,14 +43,7 @@ const commands = [
   { name: '!kill', category: 'Chat Games', description: 'Allows you to kill a chatter with a bounty and collect reward, so long as you have a weapon.', usage: '!kill @user' },
   { name: '!bounties', category: 'Chat Games', description: 'View all active bounties in chat.' },
   { name: '!killlist', category: 'Chat Games', description: 'View top killers in chat.' },
-  { name: '!clash', category: 'Chat Games', description: 'Challenge another player for MendoCoins, if challenged, accept or deny request with !accept/!deny.', usage: '!clash @user 1000' },
-  { name: '!heist', category: 'Chat Games', description: 'Starts a heist with other chatters. If another player started one, type !joinheist to be part of it. 3 minimum players required and chance of success increases with more participants. 5K entrance fee for all players.' },
-  { name: '!shop', category: 'Markets', description: 'View the shop and see what items are available for purchase. For more pages use:', usage: '!shop 1/2' },
-  { name: '!shopbuy', category: 'Markets', description: 'Buy an item from the shop.', usage: '!shopbuy [itemId] [quantity]' },
-  { name: '!blackmarket', category: 'Markets', description: 'View the black market and see what items are available for purchase.' },
-  { name: '!buy', category: 'Markets', description: 'Buy an item from the black market.', usage: '!buy [itemId]' },
-  { name: '!inventory', category: 'Markets', description: 'View your inventory and see what items you own.' },
-  { name: '!equip', category: 'Markets', description: 'Equip an item from your inventory, usually a weapon for bounties.', usage: '!equip [itemId]' },
+  { name: '!duel', category: 'Chat Games', description: 'Challenge another player for MendoCoins, if challenged, accept or deny request with !accept/!deny.', usage: '!duel @user 1000' },
 ];
 const filters = document.getElementById('filters');
 const list = document.getElementById('commandList');
@@ -66,14 +58,14 @@ for (const name of categories) {
   filters.append(button);
 }
 async function copy(text) {
-  if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(text); return; } catch {} }
+  if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(text); return; } catch { } }
   const field = document.createElement('textarea'); field.value = text; field.style.position = 'fixed'; field.style.opacity = '0'; document.body.append(field); field.select();
   try { if (!document.execCommand('copy')) throw new Error('Copy failed'); } finally { field.remove(); }
 }
 function render() {
   for (const b of filters.children) { const active = b.textContent === category; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); }
   const term = search.value.toLowerCase().trim();
-  const matched = commands.filter(c => (category === 'All' || c.category === category) && [c.name,c.category,c.description,c.usage].some(x => String(x ?? '').toLowerCase().includes(term)));
+  const matched = commands.filter(c => (category === 'All' || c.category === category) && [c.name, c.category, c.description, c.usage].some(x => String(x ?? '').toLowerCase().includes(term)));
   document.getElementById('count').textContent = `${matched.length} of ${commands.length} commands`;
   list.replaceChildren();
   if (!matched.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'No matching commands found. Try another search or category.'; list.append(p); return; }
@@ -82,14 +74,14 @@ function render() {
     const head = document.createElement('div'); head.className = 'card-head';
     const title = document.createElement('h3'); title.textContent = c.name;
     const tag = document.createElement('span'); tag.className = 'command-tag'; tag.textContent = c.category;
-    head.append(title,tag);
+    head.append(title, tag);
     const desc = document.createElement('p'); desc.textContent = c.description;
     const row = document.createElement('div'); row.className = 'command-copy-row';
     const text = c.usage || c.name;
     const code = document.createElement('code'); code.textContent = text;
     const button = document.createElement('button'); button.type = 'button'; button.className = 'command-copy-btn'; button.textContent = 'Copy'; button.setAttribute('aria-label', `Copy ${c.name}`);
     button.addEventListener('click', async () => { try { await copy(text); button.textContent = 'Copied!'; } catch { button.textContent = 'Failed'; } setTimeout(() => button.textContent = 'Copy', 1800); });
-    row.append(code,button); card.append(head,desc,row); list.append(card);
+    row.append(code, button); card.append(head, desc, row); list.append(card);
   }
 }
-search.addEventListener('input',render); render();
+search.addEventListener('input', render); render();
