@@ -33,7 +33,6 @@ const commands = [
   { name: '!loans', category: 'Economy', description: 'Check all current loans from all chatters.' },
   { name: '!debt', category: 'Economy', description: 'Check your current debt from the bank.' },
   { name: '!payloan', category: 'Economy', description: 'Pay off all or a portion of your loan.', usage: '!payloan 500 or !payloan all' },
-  { name: '!credit', category: 'Economy', description: 'Check what your current credit status is.' },
   { name: '!stocks', category: 'Economy', description: 'Check the current stock market and see what stocks are available to buy or sell.' },
   { name: '!buystock', category: 'Economy', description: 'Buy a stock from the stock market.', usage: '!buystock (stock name) (# of shares)' },
   { name: '!sellstock', category: 'Economy', description: 'Sell a stock from your portfolio.', usage: '!sellstock (stock name) (# of shares)' },
@@ -44,14 +43,8 @@ const commands = [
   { name: '!kill', category: 'Chat Games', description: 'Allows you to kill a chatter with a bounty and collect reward, so long as you have a weapon.', usage: '!kill @user' },
   { name: '!bounties', category: 'Chat Games', description: 'View all active bounties in chat.' },
   { name: '!killlist', category: 'Chat Games', description: 'View top killers in chat.' },
-  { name: '!clash', category: 'Chat Games', description: 'Challenge another player for MendoCoins, if challenged, accept or deny request with !accept/!deny.', usage: '!clash @user 1000' },
-  { name: '!heist', category: 'Chat Games', description: 'Starts a heist with other chatters. If another player started one, type !joinheist to be part of it. 3 minimum players required and chance of success increases with more participants. 5K entrance fee for all players.' },
-  { name: '!shop', category: 'Markets', description: 'View the shop and see what items are available for purchase. For more pages use:', usage: '!shop 1/2' },
-  { name: '!shopbuy', category: 'Markets', description: 'Buy an item from the shop.', usage: '!shopbuy [itemId] [quantity]' },
-  { name: '!blackmarket', category: 'Markets', description: 'View the black market and see what items are available for purchase.' },
-  { name: '!buy', category: 'Markets', description: 'Buy an item from the black market.', usage: '!buy [itemId]' },
-  { name: '!inventory', category: 'Markets', description: 'View your inventory and see what items you own.' },
-  { name: '!equip', category: 'Markets', description: 'Equip an item from your inventory, usually a weapon for bounties.', usage: '!equip [itemId]' },
+  { name: '!duel', category: 'Chat Games', description: 'Challenge another player for MendoCoins, if challenged, accept or deny request with !accept/!deny.', usage: '!duel @user 1000' },
+
 ];
 const filters = document.getElementById('filters');
 const list = document.getElementById('commandList');
